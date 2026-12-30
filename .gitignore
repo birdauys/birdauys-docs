@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Личные настройки ИИ-агентов
+CLAUDE.local.md
+AGENTS.override.md
+.claude/settings.local.json
