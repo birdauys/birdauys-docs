@@ -254,7 +254,7 @@ erDiagram
 
 ```mermaid
 flowchart TD
-    PR[PR в frontend<br/>или backend] -->|1 одобрение,<br/>тесты прошли| M[main]
+    PR[Код во frontend<br/>или backend] -->|push, с S7<br/>PR и тесты| M[main]
     M --> CI[GitHub Actions<br/>собирает образ]
     CI --> REG[(GHCR<br/>хранилище образов)]
     CI -->|новая версия| DEP[birdauys-deploy]

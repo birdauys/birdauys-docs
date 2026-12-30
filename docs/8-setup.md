@@ -55,7 +55,9 @@
 
 **Каждый репозиторий** → Settings → Rules → Rulesets → *New branch ruleset*
 - [ ] Имя `protect-main`, статус **Active**, цель *Include default branch*
-- [ ] Bypass list: *Organization admin*, режим **For pull requests only**
+- [ ] Bypass list в `docs` и `deploy`: *Organization admin*, режим **For pull requests only**
+- [ ] Во `frontend` и `backend` два набора правил. `protect-main` без исключений: удаление, force push, прямая история. `review-main`: PR и одобрение, с исключением **Always allow** для *Organization admin* во `frontend` и для *Repository admin* в `backend`. В S7 вернуть **For pull requests only**
+- [ ] @Jkuiplo: *Write* во `frontend`, `docs`, `deploy`, иначе его одобрение не засчитается
 - [ ] *Restrict deletions*
 - [ ] *Block force pushes*
 - [ ] *Require linear history*
@@ -63,14 +65,14 @@
 - [ ] там же *Dismiss stale approvals when new commits are pushed*
 - [ ] там же *Require conversation resolution before merging*
 - [ ] там же *Require review from Code Owners* **не включать**, нас двое
-- [ ] *Require status checks to pass*: добавить проверку CI, когда она появится (после S0-5 и S0-6)
+- [ ] *Require status checks to pass*: добавить проверку CI в S7
 
 **Каждый репозиторий** → Settings → раздел безопасности
 - [ ] *Secret scanning* и *Push protection*: не даст отправить ключ в публичный репозиторий
 - [ ] *Dependabot alerts* и *security updates*
 
 **Проверить, что работает**
-- [ ] `git push` прямо в `main` отклонён
+- [ ] `git push` прямо в `main` в `docs` и `deploy` отклонён
 - [ ] PR без одобрения не сливается обычной кнопкой
 - [ ] После нового коммита одобрение сбросилось
 
